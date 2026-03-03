@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica - Experto Web</title>
+
+    <style>
+        
+        body {
+            background-color: #e0e5ec; /* Color de fondo suave */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .contenedor-calculadora {
+            background-color: #2c3e50;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            width: 300px;
+        }
+
+        h2 {
+            color: #ecf0f1;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 0;
+        }
+
+        
+        #pantalla {
+            width: 100%;
+            height: 50px;
+            background-color: #bdc3c7;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: right;
+            padding: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-sizing: border-box; /* Asegura que el padding no agrande el ancho */
+        }
+
+        /* Contenedor de botones usando Grid */
+        .grid-botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        
+        button {
+            height: 50px;
+            border-radius: 10px;
+            border: none;
+            background-color: #34495e;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #4e6a85;
+            transform: scale(1.05);
+        }
+
+        
+        .btn-operador { background-color: #f39c12; }
+        .btn-limpiar { background-color: #e74c3c; grid-column: span 2; }
+        .btn-igual { background-color: #27ae60; grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-calculadora">
+        <h2>Calculadora básica</h2>
+        
+        <input type="text" id="pantalla" readonly placeholder="0">
+
+        <div class="grid-botones">
+            <button class="btn-limpiar" onclick="limpiar()">C</button>
+            <button class="btn-operador" onclick="agregar('/')">/</button>
+            <button class="btn-operador" onclick="agregar('*')">×</button>
+
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button class="btn-operador" onclick="agregar('-')">-</button>
+
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button class="btn-operador" onclick="agregar('+')">+</button>
+
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button onclick="agregar('0')">0</button>
+
+            <button class="btn-igual" onclick="resolver()">=</button>
+        </div>
+    </div>
+
+    <script>
+        
+        
+        // 1. Referencia a la pantalla
+        const pantalla = document.getElementById('pantalla');
+
+        // 2. Función para escribir números y signos
+        function agregar(valor) {
+            pantalla.value += valor;
+        }
+
+        // 3. Función para borrar todo
+        function limpiar() {
+            pantalla.value = "";
+        }
+
+        // 4. Función para ejecutar la operación matemática
+        function resolver() {
+            try {
+                // eval() procesa el texto de la pantalla como una operación real
+                pantalla.value = eval(pantalla.value);
+            } catch (error) {
+                // Si el usuario escribe algo mal (ejemplo: 5++2), muestra error
+                alert("Operación inválida");
+                limpiar();
+            }
+        }
+    </script>
+
+</body>
+</html>
